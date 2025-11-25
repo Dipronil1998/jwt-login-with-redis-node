@@ -1,7 +1,10 @@
 // src/app.js
 require("dotenv").config();
 const express = require("express");
+var cors = require('cors')
 const app = express();
+app.use(cors())
+
 
 const authRoutes = require("./routes/auth");
 const authMiddleware = require("./middleware/auth");
@@ -9,6 +12,9 @@ const authMiddleware = require("./middleware/auth");
 app.use(express.json());
 
 // Public route
+app.get('/',(req, res)=>{
+  res.json({message: 'jwt-login-with-redis-node'})
+})
 app.use("/auth", authRoutes);
 
 // Example protected route

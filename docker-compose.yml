@@ -1,0 +1,26 @@
+services:
+  server:
+    build: .
+    container_name: jwt-redis-auth-server
+    ports:
+      - "4000:4000"
+    env_file:
+      - .env
+    depends_on:
+      - redis
+    # For pure container (prod-like), omit volumes
+    # volumes:
+    #   - .:/app
+    command: ["npm", "run", "start"]
+
+  redis:
+    image: redis:7-alpine
+    container_name: jwt-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: ["redis-server", "--appendonly", "yes"]
+
+volumes:
+  redis-data:
